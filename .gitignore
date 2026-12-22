@@ -21,3 +21,6 @@ venv/
 .vscode/
 .idea/
 Thumbs.db
+
+# arquivos empacotados do projeto
+*.zip
