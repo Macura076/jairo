@@ -1,0 +1,5 @@
+.env
+.env.*
+dev
+tests
+LEIA-ME.md

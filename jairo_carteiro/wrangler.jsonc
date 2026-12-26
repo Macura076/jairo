@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jairo-carteiro",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // nada de registro: nem o endereco das salas fica guardado
+  "observability": { "enabled": false },
+  // paginas que podem se ligar ao carteiro como celular
+  "vars": { "ORIGENS": "https://jairo-celular.vercel.app" },
+  // CHAVE_PC e um segredo: npx wrangler secret put CHAVE_PC
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  // tentativas de conexao por endereco de internet
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "4330", "simple": { "limit": 60, "period": 60 } }]
+}

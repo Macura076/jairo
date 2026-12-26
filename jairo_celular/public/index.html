@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Jairo</title>
+<meta name="description" content="Assistente de voz pessoal.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070708">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icone-192.png">
+<link rel="apple-touch-icon" href="/icone-192.png">
+<link rel="stylesheet" href="/estilo.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body data-estado="pronto">
+
+<main id="entrada" class="entrada" hidden>
+  <img src="/icone-192.png" alt="" width="72" height="72">
+  <h1>Jairo</h1>
+  <p>Seu assistente de voz. Para conversar, ele usa a sua própria chave do Groq, que tem plano grátis com limite de uso.</p>
+  <ol>
+    <li>Entre no Groq e crie uma conta, se ainda não tiver.</li>
+    <li>Toque em <b lang="en">Create API Key</b>, dê um nome e copie a chave.</li>
+    <li>Volte aqui e cole a chave.</li>
+  </ol>
+  <a class="botao" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Abrir a página de chaves do Groq</a>
+  <form id="form-chave" novalidate>
+    <label for="chave">Sua chave do Groq</label>
+    <div class="campo">
+      <input id="chave" type="password" placeholder="gsk_…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="erro-chave privacidade">
+      <button id="ver-chave" type="button" aria-pressed="false">Mostrar</button>
+    </div>
+    <p id="erro-chave" class="erro-texto" role="alert"></p>
+    <button id="salvar-chave" class="botao-ouro" type="submit">Começar a conversar</button>
+  </form>
+  <p id="privacidade" class="nota">A chave fica guardada só neste aparelho e passa pelo servidor do Jairo apenas para falar com o Groq. O que você diz é enviado ao Groq. Se o aparelho for emprestado, remova a chave em Ajustes quando terminar.</p>
+</main>
+
+<div id="app" class="app" hidden>
+  <header>
+    <svg class="logo" viewBox="0 0 32 16" aria-hidden="true"><path d="M16 8C13 4.5 10.5 3 8 3a5 5 0 0 0 0 10c2.5 0 5-1.5 8-5s5.5-5 8-5a5 5 0 0 1 0 10c-2.5 0-5-1.5-8-5z"/></svg>
+    <h1>Jairo</h1>
+    <button id="nova" type="button">Nova conversa</button>
+    <button id="abrir-ajustes" type="button">Ajustes</button>
+  </header>
+
+  <div class="modos" role="group" aria-label="Com quem falar">
+    <button id="modo-celular" type="button" aria-pressed="true">Conversar</button>
+    <button id="modo-pc" type="button" aria-pressed="false">Computador<i id="ponto-pc" aria-hidden="true"></i></button>
+  </div>
+
+  <section id="conversa" class="conversa" aria-label="Conversa" tabindex="0">
+    <p id="vazio" class="vazio">Toque no botão e fale. Para encerrar, diga “tchau, Jairo”.</p>
+    <p id="vazio-pc" class="vazio" hidden></p>
+    <div id="mensagens" class="mensagens" aria-live="polite"></div>
+    <div id="mensagens-pc" class="mensagens" aria-live="polite" hidden></div>
+    <p id="parcial" class="parcial"></p>
+  </section>
+
+  <footer>
+    <button id="falar" class="esfera" type="button" aria-label="Falar com o Jairo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+    </button>
+    <p id="status" role="status">Toque para falar</p>
+    <button id="parar" type="button">Parar</button>
+    <form id="form-texto">
+      <input id="texto" type="text" maxlength="1500" autocomplete="off" enterkeyhint="send" placeholder="Ou digite aqui" aria-label="Mensagem para o Jairo">
+      <button type="submit">Enviar</button>
+    </form>
+  </footer>
+</div>
+
+<dialog id="ajustes" aria-labelledby="titulo-ajustes">
+  <h2 id="titulo-ajustes">Ajustes</h2>
+  <label class="linha"><span>Continuar ouvindo depois de responder</span><input id="ajuste-conversa" type="checkbox"></label>
+  <label class="linha"><span>Falar as respostas em voz alta</span><input id="ajuste-falar-respostas" type="checkbox"></label>
+  <label for="voz">Voz</label>
+  <select id="voz"></select>
+  <label for="velocidade">Velocidade da fala</label>
+  <select id="velocidade">
+    <option value="0.85">Devagar</option>
+    <option value="1">Normal</option>
+    <option value="1.15">Rápida</option>
+    <option value="1.35">Bem rápida</option>
+  </select>
+  <button id="testar-voz" type="button">Testar a voz</button>
+  <label for="ouvido">Como ouvir você</label>
+  <select id="ouvido">
+    <option value="auto">Navegador (Groq se falhar)</option>
+    <option value="groq">Sempre pelo Groq</option>
+  </select>
+  <label for="cidade">Sua cidade, para o clima (opcional)</label>
+  <input id="cidade" type="text" maxlength="80" autocomplete="address-level2">
+  <div id="ajuste-pc" class="linha" hidden><span>Computador conectado</span><button id="esquecer-pc" type="button">Desconectar</button></div>
+  <div class="acoes">
+    <button id="sair" type="button">Remover chave</button>
+    <button id="fechar-ajustes" class="botao-ouro" type="button">Pronto</button>
+  </div>
+</dialog>
+
+<dialog id="conectar" aria-labelledby="titulo-conectar">
+  <h2 id="titulo-conectar">Conectar ao computador</h2>
+  <form id="form-conectar">
+    <p>Este celular vai poder mandar comandos para o Jairo do computador. Continue só se você acabou de ler o QR code na tela dele.</p>
+    <label for="nome-aparelho">Nome deste celular</label>
+    <input id="nome-aparelho" type="text" maxlength="40" autocomplete="off">
+    <p id="erro-conectar" class="erro-texto" role="alert"></p>
+    <div class="acoes">
+      <button id="cancelar-conectar" type="button">Cancelar</button>
+      <button id="confirmar-conectar" class="botao-ouro" type="submit">Conectar</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

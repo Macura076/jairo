@@ -191,6 +191,13 @@ Mais casos em [docs/SOLUCAO_DE_PROBLEMAS.md](docs/SOLUCAO_DE_PROBLEMAS.md).
 
 A automação usa o WhatsApp Web por meio do Selenium, o que não é uma integração oficial. O uso de automação pode violar os termos de serviço do WhatsApp e levar à restrição da conta. Use por sua conta e risco, apenas com a sua própria conta e com contatos que esperam receber suas mensagens. Para uso comercial, prefira a API oficial do WhatsApp Business. Este projeto não é afiliado ao WhatsApp, à Meta, ao Google ou à Brave.
 
+## Jairo no celular
+
+- [jairo_celular](jairo_celular/LEIA-ME.md): app web de conversa por voz, com um modo que manda comandos para o computador.
+- [jairo_carteiro](jairo_carteiro/LEIA-ME.md): Worker do Cloudflare que entrega as mensagens entre o celular e o computador, cifradas de ponta a ponta.
+
+A parte do computador ainda está em teste e não faz parte do `jairo.py` deste repositório.
+
 ## Documentação
 
 - [Lista completa de comandos](docs/COMANDOS.md)

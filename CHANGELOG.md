@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## Jairo no celular (25/12/2026)
+
+- App web de conversa por voz para o celular, em que cada pessoa usa a própria chave do Groq.
+- Modo Computador: conexão por QR code, botão Confirmar nas ações sérias e aviso de computador desligado.
+- Carteiro no Cloudflare: entrega as mensagens cifradas sem conseguir ler.
+
 ## Revisão 5
 
 - Microfone: limite mínimo de energia reduzido de 300 para 120 (`JAIRO_ENERGY_MIN`), ganho automático para voz baixa (`JAIRO_GANHO_MAX`), comando "recalibrar microfone" e diagnóstico `--testar-mic`.
